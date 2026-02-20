@@ -11,13 +11,15 @@ require("nvim-treesitter-textobjects").setup({
   },
 })
 
+local nav = require("util.navigation")
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "*",
   callback = function()
-    local ts = require("nvim-treesitter-textobjects.move")
     local opts = { buffer = true, silent = true }
 
-    vim.keymap.set({ "n", "x", "o" }, "J", function() ts.goto_next_start("@function.outer", "textobjects") end, opts)
-    vim.keymap.set({ "n", "x", "o" }, "K", function() ts.goto_previous_start("@function.outer", "textobjects") end, opts)
+    -- Smart navigation: tries multiple treesitter targets, falls back to paragraph motion
+    vim.keymap.set({ "n", "x", "o" }, "J", function() nav.smart_jump("next") end, opts)
+    vim.keymap.set({ "n", "x", "o" }, "K", function() nav.smart_jump("prev") end, opts)
   end,
 })

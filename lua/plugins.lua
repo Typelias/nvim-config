@@ -11,9 +11,12 @@ vim.pack.add({
   "https://github.com/echasnovski/mini.pairs",
   "https://github.com/stevearc/conform.nvim",
   "https://github.com/wojciech-kulik/xcodebuild.nvim",
-  { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" }, "https://github.com/MunifTanjim/nui.nvim",
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects", version = "main" },
+  "https://github.com/MunifTanjim/nui.nvim",
+  "https://github.com/nvim-tree/nvim-web-devicons",
 })
 
 require("mini.pairs").setup() -- Setiing it up here as I currently do not need to configure it 😊
+require("nvim-web-devicons").setup() -- Enable file icons
 
 
